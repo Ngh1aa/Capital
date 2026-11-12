@@ -6,7 +6,8 @@ const baseURL = process.env.CAPITAL_QA_URL || 'http://127.0.0.1:4173';
 const routes = [
   'index.html','location.html','office.html','sustainability.html','amenities.html',
   'availability.html','leasing.html','visit.html','resources.html','faq.html',
-  'occupiers.html','retail.html','space.html','privacy.html','404.html'
+  'occupiers.html','retail.html','space.html','privacy.html','404.html',
+  'shortlist.html','tour.html','my-tours.html','my-enquiries.html'
 ];
 const coreRoutes = new Set([
   'index.html','location.html','office.html','sustainability.html','amenities.html',

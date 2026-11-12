@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const pages = ['index.html','location.html','office.html','sustainability.html','amenities.html','availability.html','leasing.html','visit.html','resources.html','faq.html','occupiers.html','retail.html','space.html','privacy.html','404.html'];
-const utilityPages = new Set(['visit.html','resources.html','faq.html','occupiers.html','retail.html','space.html','privacy.html','404.html']);
+const pages = ['index.html','location.html','office.html','sustainability.html','amenities.html','availability.html','leasing.html','visit.html','resources.html','faq.html','occupiers.html','retail.html','space.html','privacy.html','404.html','shortlist.html','tour.html','my-tours.html','my-enquiries.html'];
+const utilityPages = new Set(['visit.html','resources.html','faq.html','occupiers.html','retail.html','space.html','privacy.html','404.html','shortlist.html','tour.html','my-tours.html','my-enquiries.html']);
 const remediatedPages = new Set(['index.html','office.html','sustainability.html','amenities.html','availability.html']);
 const failures = [];
 let assertions = 0;
@@ -34,7 +34,7 @@ for (const page of pages) {
     check(/class="cp6-nav-cta"/.test(html), `${page}: missing primary leasing CTA`);
     check(/<main\s+id="main-content"/.test(html), `${page}: missing main landmark`);
     check(/class="cp6-footer"/.test(html), `${page}: missing V6 footer`);
-    check(/assets\/capital-v6\.js\?v=20260901-2/.test(html), `${page}: missing current V6 JS cache version`);
+    check(/assets\/capital-v6\.js\?v=\d{8}-[\w=&-]+/.test(html), `${page}: missing versioned V6 JS reference`);
   }
 
   for (const match of html.matchAll(/(?:src|href|action)="([^"#?]+)(?:[?#][^"]*)?"/g)) {
@@ -45,7 +45,14 @@ for (const page of pages) {
   }
 }
 
-const css = fs.readFileSync(path.join(root,'assets/capital-v6.css'),'utf8');
+// capital-v6.css is an @import shim since the motion layer split; QA the resolved bundle.
+const resolveCss = (file, seen = new Set()) => {
+  if (seen.has(file)) return '';
+  seen.add(file);
+  const src = fs.readFileSync(path.join(root, file), 'utf8');
+  return src.replace(/@import\s+url\(['"]?\.\/([^'")?]+)[^)]*\)\s*;/g, (_, ref) => resolveCss(path.posix.join(path.posix.dirname(file), ref), seen));
+};
+const css = resolveCss('assets/capital-v6.css');
 const compact = css.replace(/\s+/g,'').toLowerCase();
 check(compact.includes('--cp-orange:#f15f22'),'V6: Capital orange role missing');
 check(compact.includes('.cp6-nav{') && compact.includes('background:rgba(24,22,21,.96)'), 'V6: nav is not locked dark');

@@ -12,7 +12,8 @@ The site is deployed as static GitHub Pages HTML/CSS/JS. It is intentionally tru
 
 - no verified live commercial inventory feed;
 - no public pricing or commercial terms;
-- leasing forms validate locally and prepare an email rather than submitting to a CRM/server;
+- leasing enquiries and tour requests are validated and stored in the browser tab only (sessionStorage); they are never submitted to a CRM/server, and a mailto handoff remains available;
+- listed units, rents and ready dates are illustrative demo data, not live inventory;
 - English is the only implemented locale;
 - analytics event collection outside the browser is not verified in this repository.
 
@@ -32,6 +33,26 @@ See `.uiux-profile.json` and `docs/system-reality.md` before making product, con
 - Keyboard/reduced-motion/mobile interaction support built into shared layers.
 
 Current floors, divisibility, pricing, timing and terms must be confirmed by Capital Place Leasing.
+
+## Interactive prototype flows (no backend)
+
+The leasing journey works end to end in the browser, with no server:
+
+| Flow | Pages | Create / view / edit / cancel |
+|---|---|---|
+| Availability | `availability.html#units` | Filter by tower, floor zone, size, rent and ready date; sort; result count; empty state; reset. Filters live in the URL. |
+| Unit detail | `space.html?id=T1-12-A` | Illustrative SVG plan, specs, illustrative rent, availability; save, book a tour, enquire. Unknown id shows a not-found state. |
+| Shortlist / compare | `shortlist.html` | Save (max 6), compare, remove with undo, clear with undo, carry units into a tour or an enquiry. |
+| Book a tour | `tour.html`, `my-tours.html` | Units, then date and slot (some taken), then details with validation, then review and a confirmation reference plus an `.ics` file. My tours: view detail, reschedule (`tour.html?reschedule=REF`), cancel. |
+| Leasing enquiry | `leasing.html`, `my-enquiries.html` | Requirement, then contact (validated, consent), then review and a reference. View, edit (`leasing.html?edit=REF`) and withdraw. A mailto handoff is still offered. |
+| Resources | `resources.html` | Search plus category filter, empty state; real PNG download, first-party PDF link, browser-generated sample CSV/TXT files labelled "Sample". |
+| FAQ | `faq.html` | Search with count and empty state. |
+
+**Data rule.** Everything is seeded from one file, `assets/capital-demo-data.js` (units, rents, ready dates, tour slots, resources, initial state). User data (shortlist, tours, enquiries, drafts) lives in `sessionStorage` via `assets/capital-store.js`, so it survives navigation and reload in the same tab and nothing leaves the browser. Units, rents and dates are **illustrative demo data**, labelled as such, not live inventory or quotes.
+
+**Every page footer** has a *Prototype session* panel: links to shortlist, tours and enquiries with counts, a *Simulate a failure on the next action* switch (also `?simulate=fail`), and *Reset demo data*. Simulated failures show a recoverable error with *Try again*. Confirmations state plainly that this is a prototype and nothing was sent.
+
+Code: `assets/capital-prototype.js` (toast with undo, confirm dialog, state blocks, unit card, downloads) and `assets/capital-prototype.css` (`cpx-*` components on the V6 tokens), plus one script per flow in `assets/flows/`.
 
 ## Brand and content basis
 
@@ -68,7 +89,7 @@ The deployable source is the root HTML plus shared files under `assets/`.
 ## Local preview
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 4173      # Windows: py -3 -m http.server 8904 --bind 127.0.0.1
 ```
 
 ## Quality checks
@@ -79,8 +100,13 @@ node --check assets/capital-data.js
 node --check assets/capital-upgrade.js
 node --check assets/capital-vision.js
 node --check assets/capital-uiux-v2.js
-node scripts/qa_capital.mjs
+node scripts/qa_v6.mjs
+node scripts/qa_mobile_v6.mjs
+CAPITAL_QA_URL=http://127.0.0.1:4173 node scripts/qa_mobile_render.mjs   # needs Playwright
+CAPITAL_QA_URL=http://127.0.0.1:4173 node scripts/e2e_prototype.cjs      # prototype flows, needs Playwright
 ```
+
+`scripts/e2e_prototype.cjs` covers every flow above plus reset, the simulated failure path, downloads, no console errors and no dead (`href="#"`) links on any page. `scripts/qa_capital.mjs` is a legacy V2 check and is not part of CI.
 
 GitHub Actions also runs these static/source checks on pushes to `main` and on pull requests via `.github/workflows/qa-capital.yml`.
 

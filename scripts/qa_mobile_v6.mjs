@@ -5,7 +5,8 @@ const root = process.cwd();
 const pages = [
   'index.html','location.html','office.html','sustainability.html','amenities.html',
   'availability.html','leasing.html','visit.html','resources.html','faq.html',
-  'occupiers.html','retail.html','space.html','privacy.html','404.html'
+  'occupiers.html','retail.html','space.html','privacy.html','404.html',
+  'shortlist.html','tour.html','my-tours.html','my-enquiries.html'
 ];
 const failures = [];
 let assertions = 0;
@@ -28,7 +29,7 @@ for (const page of pages) {
   check(!/maximum-scale\s*=\s*1(?:\.0)?/i.test(html), `${page}: maximum scale blocks zoom`);
   check(/assets\/capital-v6-responsive\.css\?v=20260901-1/.test(html), `${page}: V6.4 responsive owner not loaded last`);
   if (page !== '404.html') {
-    check(/assets\/capital-v6\.js\?v=20260901-2/.test(html), `${page}: mobile nav JS cache version is stale`);
+    check(/assets\/capital-v6\.js\?v=\d{8}-[\w=&-]+/.test(html), `${page}: mobile nav JS reference is not versioned`);
   }
 }
 

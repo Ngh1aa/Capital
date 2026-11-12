@@ -30,6 +30,11 @@ jobs:
           node --check scripts/qa_v6.mjs
           node --check scripts/qa_mobile_v6.mjs
           node --check scripts/qa_mobile_render.mjs
+          node --check assets/capital-demo-data.js
+          node --check assets/capital-store.js
+          node --check assets/capital-prototype.js
+          for f in assets/flows/*.js; do node --check "$f"; done
+          node --check scripts/e2e_prototype.cjs
       - name: Capital V6 design-contract QA
         run: node scripts/qa_v6.mjs
       - name: Capital V6.4 mobile source QA
@@ -59,6 +64,10 @@ jobs:
         env:
           CAPITAL_QA_URL: http://127.0.0.1:4173
         run: node scripts/qa_mobile_render.mjs
+      - name: Prototype flows end-to-end
+        env:
+          CAPITAL_QA_URL: http://127.0.0.1:4173
+        run: node scripts/e2e_prototype.cjs
       - name: Upload mobile viewport captures
         if: always()
         uses: actions/upload-artifact@v4
