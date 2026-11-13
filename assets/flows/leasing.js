@@ -222,7 +222,7 @@
       <p class="cpx-confirm-label">Reference</p>
       <p class="cpx-ref" data-ref="${esc(e.ref)}">${esc(e.ref)}</p>
       <h3 class="cpx-confirm-title">${editRef ? 'Thank you, your changes are saved.' : 'Thank you, we have your enquiry.'}</h3>
-      <div class="cpx-honest" role="note"><strong>What happens next</strong><p>Our leasing team will contact you within one business day${e.contactBy === 'Phone' && e.phone ? ' by phone' : ' by email'}. Quote your reference if you call <a href="tel:18009289">1800 9289</a> in the meantime.</p></div>
+      <div class="cpx-honest" role="note"><strong>What happens next</strong><p>Your enquiry is saved under My enquiries. To speak with the leasing team, call <a href="tel:18009289">1800 9289</a> or email <a href="mailto:leasing@capitalplace.vn">leasing@capitalplace.vn</a> and quote your reference.</p></div>
       <div class="cpx-confirm-actions"><a class="cp6-primary" href="my-enquiries.html?ref=${encodeURIComponent(e.ref)}">View my enquiries</a><a class="cpx-btn" href="leasing.html?edit=${encodeURIComponent(e.ref)}">Edit enquiry</a><a class="cpx-btn cpx-btn--ghost" href="${esc(mailto())}">Prepare Leasing Email</a>${units ? `<a class="cpx-btn cpx-btn--ghost" href="tour.html?units=${encodeURIComponent(e.units.slice(0, Store.seed.maxTourUnits).join(','))}">Book a tour of these units</a>` : ''}</div>
     </div>`;
     root.querySelector('.cpx-confirm').focus();

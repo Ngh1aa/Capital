@@ -212,7 +212,7 @@
       <p class="cpx-ref" data-ref="${esc(tour.ref)}">${esc(tour.ref)}</p>
       <h2 class="cpx-confirm-title">${rescheduleRef ? 'New time requested' : 'Viewing requested'} for ${esc(fmt.day(tour.date))} at ${esc(tour.time)}.</h2>
       <ul class="cpx-confirm-units">${units.map((u) => `<li>${esc(unitName(u))}</li>`).join('')}</ul>
-      <div class="cpx-honest" role="note"><strong>What happens next</strong><p>Our leasing team will contact you within one business day to confirm the viewing. Need to talk sooner? Call <a href="tel:18009289">1800 9289</a> or email <a href="mailto:leasing@capitalplace.vn">leasing@capitalplace.vn</a> and quote your reference.</p></div>
+      <div class="cpx-honest" role="note"><strong>What happens next</strong><p>Your viewing request is saved under My tours. To confirm the time with the leasing team, call <a href="tel:18009289">1800 9289</a> or email <a href="mailto:leasing@capitalplace.vn">leasing@capitalplace.vn</a> and quote your reference.</p></div>
       <div class="cpx-confirm-actions"><a class="cp6-primary" href="my-tours.html?ref=${encodeURIComponent(tour.ref)}">View my tours</a><button class="cpx-btn" type="button" data-ics>Download calendar file</button><a class="cpx-btn cpx-btn--ghost" href="tour.html">Book another tour</a></div>
     </div>`;
     root.querySelector('[data-ics]').addEventListener('click', () => { download(`capital-place-tour-${tour.ref}.ics`, tourIcs(tour), 'text/calendar;charset=utf-8'); toast('Calendar file downloaded.'); });

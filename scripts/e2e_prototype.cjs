@@ -244,7 +244,7 @@ async function undoLatest(page) {
   await step('success shows reference and next steps', async () => {
     enquiryRef = await page.getAttribute('.cpx-ref', 'data-ref');
     expect(/^CPE-[A-Z0-9]{6}$/.test(enquiryRef), `ref ${enquiryRef}`);
-    expect((await text(page, '.cpx-honest')).includes('within one business day'), 'next-steps note');
+    expect((await text(page, '.cpx-honest')).includes('quote your reference'), 'next-steps note');
   });
   await step('view, edit and withdraw enquiry', async () => {
     await page.click('a[href^="my-enquiries.html?ref="]');
@@ -304,7 +304,7 @@ async function undoLatest(page) {
     await page.waitForSelector('[data-state="confirmed"]');
     tourRef = await page.getAttribute('.cpx-ref', 'data-ref');
     expect(/^CPT-[A-Z0-9]{6}$/.test(tourRef), `ref ${tourRef}`);
-    expect((await text(page, '.cpx-honest')).includes('within one business day'), 'next steps');
+    expect((await text(page, '.cpx-honest')).includes('quote your reference'), 'next steps');
   });
   await step('calendar file downloads', async () => {
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-ics]')]);
