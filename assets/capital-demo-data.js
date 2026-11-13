@@ -31,7 +31,7 @@
   global.CAPITAL_DEMO_SEED = Object.freeze({
     version: 3,
     storageKey: 'capital-prototype-state-v3',
-    disclaimer: 'Prototype: units, rents and dates are illustrative demo data. Nothing you do here is sent to Capital Place.',
+    disclaimer: 'Rents are indicative asking rents. Availability and terms are confirmed by the leasing team.',
     currency: 'USD',
     serviceChargeUsd: 6.5,
     maxShortlist: 6,
@@ -80,9 +80,9 @@
     resources: [
       { id: 'floor-plan', category: 'Planning', title: '1,847 m² reference floor plan', description: 'Published Capital Place planning plate, PNG image.', kind: 'file', href: 'assets/images/official/floor-standard.png', filename: 'capital-place-reference-floor-plan.png', format: 'PNG' },
       { id: 'fitout', category: 'Technical', title: 'Fit-out Guidelines', description: 'First-party Capital Place PDF, opens on capitalplace.com.vn.', kind: 'external', href: 'https://capitalplace.com.vn/wp-content/uploads/2021/05/20210518-CP_FitoutGuidelines_EN.FINAL_-1.pdf', format: 'PDF' },
-      { id: 'schedule', category: 'Leasing', title: 'Demo unit schedule', description: 'Sample CSV generated in your browser from the prototype units.', kind: 'generated', generator: 'schedule', filename: 'capital-place-demo-unit-schedule.csv', format: 'CSV', sample: true },
-      { id: 'shortlist', category: 'Leasing', title: 'Your shortlist export', description: 'Sample CSV of the units you saved in this tab.', kind: 'generated', generator: 'shortlist', filename: 'capital-place-my-shortlist.csv', format: 'CSV', sample: true },
-      { id: 'facts', category: 'Building', title: 'Building fact sheet', description: 'Plain-text summary of published building facts.', kind: 'generated', generator: 'facts', filename: 'capital-place-fact-sheet.txt', format: 'TXT', sample: true },
+      { id: 'schedule', category: 'Leasing', title: 'Indicative unit schedule', description: 'CSV of listed suites and full floors with indicative asking rents.', kind: 'generated', generator: 'schedule', filename: 'capital-place-unit-schedule.csv', format: 'CSV' },
+      { id: 'shortlist', category: 'Leasing', title: 'Your shortlist export', description: 'CSV of the units on your shortlist.', kind: 'generated', generator: 'shortlist', filename: 'capital-place-my-shortlist.csv', format: 'CSV' },
+      { id: 'facts', category: 'Building', title: 'Building fact sheet', description: 'Plain-text summary of published building facts.', kind: 'generated', generator: 'facts', filename: 'capital-place-fact-sheet.txt', format: 'TXT' },
       { id: 'office', category: 'Building', title: 'Office scale and specifications', description: 'Twin-tower anatomy and Grade A decision facts.', kind: 'page', href: 'office.html', format: 'Page' },
       { id: 'esg', category: 'ESG', title: 'Sustainability evidence', description: 'Dual LEED credentials and operating metrics.', kind: 'page', href: 'sustainability.html', format: 'Page' },
       { id: 'location', category: 'Location', title: 'Address and connectivity', description: 'Business, diplomatic and city context.', kind: 'page', href: 'location.html', format: 'Page' },

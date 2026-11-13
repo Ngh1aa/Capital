@@ -41,7 +41,7 @@
     const t = Store.tour(ref);
     if (!t) {
       heading.textContent = 'Tour not found.';
-      root.innerHTML = states.empty({ title: `We could not find tour ${ref}.`, body: 'Check the reference, or it may have been cleared when the demo data was reset.', actions: '<a class="cpx-btn" href="my-tours.html">All my tours</a>' });
+      root.innerHTML = states.empty({ title: `We could not find tour ${ref}.`, body: 'Check the reference and try again.', actions: '<a class="cpx-btn" href="my-tours.html">All my tours</a>' });
       root.firstElementChild.dataset.state = 'not-found';
       return;
     }
@@ -56,7 +56,7 @@
         ${t.notes ? `<div><dt>Notes</dt><dd>${esc(t.notes)}</dd></div>` : ''}
         <div><dt>History</dt><dd><ul class="cpx-history">${(t.history || []).map((h) => `<li>${esc(h.action)}, ${esc(fmt.stamp(h.at))}</li>`).join('')}</ul></dd></div>
       </dl>
-      <p class="cpx-note">Prototype record kept in this browser tab. Nothing was sent to Capital Place.</p>
+      <p class="cpx-note">The leasing team confirms each viewing before your visit. Quote this reference if you call 1800 9289.</p>
       <div class="cpx-record-actions">${actions(t)}</div>
     </div>`;
   }

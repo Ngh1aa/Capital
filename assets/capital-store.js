@@ -1,6 +1,8 @@
-/* Capital Place prototype store.
+/* Capital Place client store.
    All user data lives in sessionStorage (this browser tab only), seeded from
-   assets/capital-demo-data.js. Nothing is transmitted anywhere. */
+   assets/capital-demo-data.js. Nothing is transmitted anywhere.
+   Demo tools (reset, simulated failures) are only active in demo mode:
+   ?demo=1 turns it on for the tab, ?demo=0 turns it off. */
 (function (global) {
   'use strict';
 
@@ -8,6 +10,18 @@
   if (!SEED) throw new Error('Capital prototype seed missing: load assets/capital-demo-data.js first.');
 
   const KEY = SEED.storageKey;
+  const DEMO_KEY = 'capital-demo-mode';
+  let demoMemory = false;
+  function readDemo() { try { return global.sessionStorage.getItem(DEMO_KEY) === '1'; } catch (_) { return demoMemory; } }
+  function writeDemo(on) {
+    demoMemory = Boolean(on);
+    try { if (on) global.sessionStorage.setItem(DEMO_KEY, '1'); else global.sessionStorage.removeItem(DEMO_KEY); } catch (_) {}
+  }
+  (function syncDemoFromUrl() {
+    const flag = new URLSearchParams(global.location.search).get('demo');
+    if (flag === '1') writeDemo(true);
+    else if (flag === '0') writeDemo(false);
+  })();
   const clone = (value) => JSON.parse(JSON.stringify(value));
   const listeners = new Set();
   let memory = null; // fallback when sessionStorage is blocked
@@ -55,17 +69,17 @@
     return `${prefix}-${out}`;
   }
 
-  /* Simulated network round-trip: shows loading states, and fails once when
-     the "simulate a failure" switch is on so error/retry paths can be tested. */
+  /* Simulated network round-trip: shows loading states, and (in demo mode only)
+     fails once when the failed-request switch is on, so error/retry paths can be tested. */
   function simulate(label, ms) {
     const wait = typeof ms === 'number' ? ms : SEED.latencyMs;
     return new Promise((resolve, reject) => {
       global.setTimeout(() => {
         const state = read();
-        if (state.settings.failNext) {
+        if (state.settings.failNext && readDemo()) {
           state.settings.failNext = false;
           write(state);
-          const error = new Error(`Simulated failure while ${label}. Nothing was lost: try again.`);
+          const error = new Error(`We could not finish ${label}. Nothing was lost, please try again.`);
           error.simulated = true;
           reject(error);
           return;
@@ -199,6 +213,8 @@
     },
 
     /* Settings, drafts and reset */
+    demoMode: readDemo,
+    setDemoMode: writeDemo,
     failNext() { return Boolean(read().settings.failNext); },
     setFailNext(on) { return update((state) => { state.settings.failNext = Boolean(on); }); },
     lastSearch() { return read().lastSearch || ''; },

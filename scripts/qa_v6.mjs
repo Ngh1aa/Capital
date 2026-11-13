@@ -98,23 +98,30 @@ check(!/PLATINUM\\A O\+M/.test(css) && !/GOLD\\A BD\+C/.test(css),'sustainabilit
 check(/bottom:74px/.test(css) && /bottom:16px/.test(css),'sustainability mobile: credential labels lack separated vertical positions');
 check(/brightness\(\.8\)/.test(css),'sustainability: hero imagery remains excessively dimmed');
 
+const credit = 'Unofficial redesign concept by Đỗ Anh Nghĩa. Not affiliated with Capital Place.';
+for (const file of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(root,file),'utf8');
+  check(html.split(credit).length === 2, `${file}: footer credit line must appear exactly once`);
+  check(!/Twin-Peaks Joint Stock Company<\/span>/.test(html), `${file}: footer still claims the owner's copyright`);
+}
+
 const index = fs.readFileSync(path.join(root,'index.html'),'utf8');
 check(/A beacon for modern Hanoi/i.test(index),'home: landmark positioning missing');
 check(/1,847/.test(index) && /floor-standard\.png/.test(index),'home: published floor-plan decision object missing');
 check(/The Nexus/.test(index) && /The Link/.test(index),'home: workday proposition missing');
 
 const availability = fs.readFileSync(path.join(root,'availability.html'),'utf8');
-check(/does not publish an unverified live vacancy list/i.test(availability),'availability: missing explicit reality statement');
+check(/indicative asking rents/i.test(availability) && /leasing team confirms current floors/i.test(availability),'availability: missing indicative-rent / leasing-confirmation statement');
 check(/Current availability confirmed on request/i.test(availability),'availability: missing current-status truth');
 check(!/Book this floor|Book a tour/i.test(availability),'availability: contains booking language without booking system');
 
 const leasing = fs.readFileSync(path.join(root,'leasing.html'),'utf8');
 check(/Prepare Leasing Email/.test(leasing),'leasing: action is not described as email preparation');
-check(/does not transmit your data to a CRM or booking system/i.test(leasing),'leasing: missing prototype system-reality disclosure');
+check(/replies within one business day/i.test(leasing),'leasing: missing response-time expectation');
 check(/mailto:leasing@capitalplace\.vn/.test(leasing),'leasing: mailto handoff missing');
 
 const privacy = fs.readFileSync(path.join(root,'privacy.html'),'utf8');
-check(/static prototype/i.test(privacy) && /official policy/i.test(privacy),'privacy: missing prototype/first-party distinction');
+check(/not transmitted to a CRM/i.test(privacy) && /official policy/i.test(privacy),'privacy: missing data-handling / first-party distinction');
 
 const js = fs.readFileSync(path.join(root,'assets/capital-v6.js'),'utf8');
 check(/aria-controls/.test(js) && /Escape/.test(js),'V6: mobile navigation semantics/escape handling missing');

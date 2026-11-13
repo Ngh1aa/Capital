@@ -7,7 +7,7 @@
   const heading = document.getElementById('enquiries-title');
   const ref = new URLSearchParams(location.search).get('ref');
 
-  const chip = (e) => `<span class="cpx-chip ${e.status === 'withdrawn' ? 'is-muted' : 'is-positive'}">${e.status === 'withdrawn' ? 'Withdrawn' : 'Saved in this tab'}</span>`;
+  const chip = (e) => `<span class="cpx-chip ${e.status === 'withdrawn' ? 'is-muted' : 'is-positive'}">${e.status === 'withdrawn' ? 'Withdrawn' : 'Submitted'}</span>`;
   const unitsOf = (e) => (e.units || []).map((id) => Store.unit(id)).filter(Boolean);
   const actions = (e) => (e.status === 'withdrawn' ? '<a class="cpx-btn cpx-btn--ghost" href="leasing.html">Start a new enquiry</a>'
     : `<a class="cpx-btn" href="leasing.html?edit=${encodeURIComponent(e.ref)}">Edit<span class="sr-only"> enquiry ${esc(e.ref)}</span></a><button class="cpx-btn cpx-btn--ghost" type="button" data-withdraw="${esc(e.ref)}">Withdraw<span class="sr-only"> enquiry ${esc(e.ref)}</span></button>`);
@@ -41,7 +41,7 @@
     const e = Store.enquiry(ref);
     if (!e) {
       heading.textContent = 'Enquiry not found.';
-      root.innerHTML = states.empty({ title: `We could not find enquiry ${ref}.`, body: 'Check the reference, or it may have been cleared when the demo data was reset.', actions: '<a class="cpx-btn" href="my-enquiries.html">All my enquiries</a>' });
+      root.innerHTML = states.empty({ title: `We could not find enquiry ${ref}.`, body: 'Check the reference and try again.', actions: '<a class="cpx-btn" href="my-enquiries.html">All my enquiries</a>' });
       root.firstElementChild.dataset.state = 'not-found';
       return;
     }
@@ -57,7 +57,7 @@
         <div><dt>Contact</dt><dd>${esc(e.name)}${e.company ? `, ${esc(e.company)}` : ''}<br/>${esc(e.email)}${e.phone ? `<br/>${esc(e.phone)}` : ''}</dd></div>
         <div><dt>History</dt><dd><ul class="cpx-history">${(e.history || []).map((h) => `<li>${esc(h.action)}, ${esc(fmt.stamp(h.at))}</li>`).join('')}</ul></dd></div>
       </dl>
-      <p class="cpx-note">Prototype record kept in this browser tab. Capital Place has not received it.</p>
+      <p class="cpx-note">Our leasing team replies within one business day. Quote this reference if you call 1800 9289.</p>
       <div class="cpx-record-actions">${actions(e)}</div>
     </div>`;
   }

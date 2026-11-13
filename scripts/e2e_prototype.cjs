@@ -2,7 +2,9 @@
    Run against a local static server:
      py -3 -m http.server 8904 --bind 127.0.0.1
      NODE_PATH=<dir containing playwright> node scripts/e2e_prototype.cjs
-   Env: CAPITAL_QA_URL (default http://127.0.0.1:8904). */
+   Env: CAPITAL_QA_URL (default http://127.0.0.1:8904).
+   Demo tools (reset, simulated failures) only exist with ?demo=1, which the
+   flow tests switch on; the first block checks normal visitors never see them. */
 'use strict';
 const { chromium } = require('playwright');
 
@@ -24,6 +26,10 @@ async function confirmDialog(page) {
   await page.waitForSelector('dialog.cpx-dialog[open]');
   await page.click('dialog.cpx-dialog [data-confirm]');
   await page.waitForSelector('dialog.cpx-dialog', { state: 'detached' });
+}
+async function openDemoTools(page) {
+  await page.waitForSelector('.cpx-demo-toggle');
+  if ((await page.getAttribute('.cpx-demo-toggle', 'aria-expanded')) !== 'true') await page.click('.cpx-demo-toggle');
 }
 async function undoLatest(page) {
   const undo = page.locator('.cpx-toast-action', { hasText: 'Undo' }).last();
@@ -57,10 +63,47 @@ async function undoLatest(page) {
     });
   }
 
+  console.log('No prototype signals for normal visitors');
+  const SIGNALS = /prototype|demo data|sandbox|simulat|fictional|state lab|portfolio review/i;
+  for (const path of PAGES) {
+    await step(`${path} shows no prototype wording or demo tools`, async () => {
+      await go(path);
+      await page.waitForLoadState('load');
+      await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'));
+      const visible = await page.evaluate(() => document.body.innerText + '\n' + document.title);
+      const hit = visible.split('\n').find((line) => SIGNALS.test(line));
+      expect(!hit, `visible prototype wording: "${hit}"`);
+      expect(await page.locator('.cpx-demo-tools, [data-reset-demo], [data-fail-toggle]').count() === 0, 'demo tools present without ?demo=1');
+      if (path !== '404.html') expect(/Unofficial redesign concept by Đỗ Anh Nghĩa\. Not affiliated with Capital Place\./.test(visible), 'footer credit line missing');
+    });
+  }
+  await step('?simulate=fail is ignored outside demo mode', async () => {
+    await go('availability.html?simulate=fail');
+    await page.waitForSelector('.cpx-unit');
+    expect(await page.locator('#unit-results [data-state="error"]').count() === 0, 'simulated failure fired without demo mode');
+  });
+
+  console.log('Demo tools (?demo=1)');
+  await step('?demo=1 shows the demo tools panel and it stays on for the tab', async () => {
+    await go('index.html?demo=1');
+    await page.waitForSelector('.cpx-demo-tools .cpx-demo-toggle');
+    expect(await page.isHidden('[data-reset-demo]'), 'panel should start collapsed');
+    await page.click('.cpx-demo-toggle');
+    await page.waitForSelector('[data-reset-demo]', { state: 'visible' });
+    await go('faq.html');
+    await page.waitForSelector('.cpx-demo-tools');
+    await go('faq.html?demo=0');
+    await page.waitForLoadState('load');
+    expect(await page.locator('.cpx-demo-tools').count() === 0, '?demo=0 did not turn tools off');
+    await go('faq.html?demo=1');
+    await page.waitForSelector('.cpx-demo-tools');
+  });
+
   console.log('Reset baseline');
-  await step('reset demo data from footer clears state', async () => {
+  await step('reset demo data from demo tools clears state', async () => {
     await go('availability.html');
     await page.waitForSelector('.cpx-unit');
+    await openDemoTools(page);
     await page.click('[data-reset-demo]');
     await confirmDialog(page);
     await page.waitForSelector('.cpx-toast', { hasText: 'Demo data reset' });
@@ -187,19 +230,21 @@ async function undoLatest(page) {
     await page.fill('#company', 'Example Co');
     await page.click('[data-next]');
     await page.waitForSelector('#enquiry-form[data-step="2"]');
+    await openDemoTools(page);
     await page.click('[data-fail-toggle]');
     await page.waitForSelector('[data-fail-toggle][aria-checked="true"]');
+    await page.click('.cpx-demo-toggle');
     await page.click('[data-next]');
     await page.waitForSelector('#submit-error [data-state="error"]');
-    expect((await text(page, '#submit-error')).includes('Simulated failure'), 'error text');
+    expect((await text(page, '#submit-error')).includes('Nothing was lost'), 'error text');
     await page.click('#submit-error [data-retry]');
     await page.waitForSelector('[data-state="confirmed"]');
   });
   let enquiryRef = '';
-  await step('success shows reference and honest prototype note', async () => {
+  await step('success shows reference and next steps', async () => {
     enquiryRef = await page.getAttribute('.cpx-ref', 'data-ref');
     expect(/^CPE-[A-Z0-9]{6}$/.test(enquiryRef), `ref ${enquiryRef}`);
-    expect((await text(page, '.cpx-honest')).includes('Nothing was sent'), 'honest note');
+    expect((await text(page, '.cpx-honest')).includes('within one business day'), 'next-steps note');
   });
   await step('view, edit and withdraw enquiry', async () => {
     await page.click('a[href^="my-enquiries.html?ref="]');
@@ -259,7 +304,7 @@ async function undoLatest(page) {
     await page.waitForSelector('[data-state="confirmed"]');
     tourRef = await page.getAttribute('.cpx-ref', 'data-ref');
     expect(/^CPT-[A-Z0-9]{6}$/.test(tourRef), `ref ${tourRef}`);
-    expect((await text(page, '.cpx-honest')).includes('Nothing was sent'), 'honest');
+    expect((await text(page, '.cpx-honest')).includes('within one business day'), 'next steps');
   });
   await step('calendar file downloads', async () => {
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-ics]')]);
@@ -289,8 +334,10 @@ async function undoLatest(page) {
     expect((await text(page, '.cpx-history')).includes('Rescheduled'), 'history');
   });
   await step('cancel tour with simulated failure then retry', async () => {
+    await openDemoTools(page);
     await page.click('[data-fail-toggle]');
     await page.waitForSelector('[data-fail-toggle][aria-checked="true"]');
+    await page.click('.cpx-demo-toggle');
     await page.click(`[data-cancel="${tourRef}"]`);
     await confirmDialog(page);
     const retry = page.locator('.cpx-toast-action', { hasText: 'Try again' }).last();
@@ -304,7 +351,7 @@ async function undoLatest(page) {
 
   console.log('Availability error state');
   await step('failed unit load shows recoverable error', async () => {
-    await go('availability.html?simulate=fail');
+    await go('availability.html?demo=1&simulate=fail');
     await page.waitForSelector('#unit-results [data-state="error"]');
     expect((await text(page, '#unit-count')).includes('could not be loaded'), 'count error text');
     await page.click('#unit-results [data-retry]');
@@ -329,10 +376,10 @@ async function undoLatest(page) {
   });
   await step('downloads: generated CSV and real floor plan', async () => {
     const [csv] = await Promise.all([page.waitForEvent('download'), page.click('[data-generate="schedule"]')]);
-    expect(csv.suggestedFilename() === 'capital-place-demo-unit-schedule.csv', csv.suggestedFilename());
+    expect(csv.suggestedFilename() === 'capital-place-unit-schedule.csv', csv.suggestedFilename());
     const fs = require('fs');
     const content = fs.readFileSync(await csv.path(), 'utf8');
-    expect(content.includes('SAMPLE') && content.includes('T1-12-A'), 'csv content');
+    expect(/indicative/i.test(content) && /not an official/i.test(content) && !/sample|prototype/i.test(content) && content.includes('T1-12-A'), 'csv content');
     const [png] = await Promise.all([page.waitForEvent('download'), page.click('a[download="capital-place-reference-floor-plan.png"]')]);
     expect(png.suggestedFilename() === 'capital-place-reference-floor-plan.png', png.suggestedFilename());
     const [txt] = await Promise.all([page.waitForEvent('download'), page.click('[data-generate="facts"]')]);
@@ -356,6 +403,7 @@ async function undoLatest(page) {
   await step('reset demo data clears shortlist, tours and enquiries', async () => {
     await go('my-tours.html');
     await page.waitForSelector('.cpx-record');
+    await openDemoTools(page);
     await page.click('[data-reset-demo]');
     await confirmDialog(page);
     await page.waitForSelector('.cpx-toast', { hasText: 'Demo data reset' });

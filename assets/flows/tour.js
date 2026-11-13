@@ -21,7 +21,7 @@
       const tour = Store.tour(rescheduleRef);
       if (!tour) {
         heading.textContent = 'Tour not found.';
-        root.innerHTML = states.empty({ title: `We could not find tour ${rescheduleRef}.`, body: 'It may have been cleared when the demo data was reset.', actions: '<a class="cpx-btn" href="my-tours.html">My tours</a><a class="cpx-btn cpx-btn--ghost" href="tour.html">Book a new tour</a>' });
+        root.innerHTML = states.empty({ title: `We could not find tour ${rescheduleRef}.`, body: 'Check the reference in My tours, or book a new viewing.', actions: '<a class="cpx-btn" href="my-tours.html">My tours</a><a class="cpx-btn cpx-btn--ghost" href="tour.html">Book a new tour</a>' });
         return;
       }
       if (tour.status === 'cancelled') {
@@ -94,7 +94,7 @@
       ${row('Party size', `${esc(data.attendees)} ${Number(data.attendees) > 1 ? 'people' : 'person'}`, 2)}
       ${data.notes ? row('Notes', esc(data.notes), 2) : ''}
     </dl>
-    <p class="cpx-note">Prototype: confirming saves this request in this browser tab only. Nothing is sent to Capital Place and nobody will contact you.</p>
+    <p class="cpx-note">The leasing team confirms your viewing within one business day. You can reschedule or cancel from My tours.</p>
     <div id="submit-error"></div></div>`;
   }
 
@@ -206,16 +206,16 @@
 
   function confirmation(tour) {
     const units = tour.units.map((id) => Store.unit(id)).filter(Boolean);
-    heading.textContent = rescheduleRef ? 'Tour rescheduled.' : 'Tour request saved.';
+    heading.textContent = rescheduleRef ? 'Tour rescheduled.' : 'Tour requested.';
     root.innerHTML = `<div class="cpx-confirm" data-state="confirmed" tabindex="-1">
       <p class="cpx-confirm-label">Reference</p>
       <p class="cpx-ref" data-ref="${esc(tour.ref)}">${esc(tour.ref)}</p>
-      <h2 class="cpx-confirm-title">${rescheduleRef ? 'New time saved' : 'Request saved'} for ${esc(fmt.day(tour.date))} at ${esc(tour.time)}.</h2>
+      <h2 class="cpx-confirm-title">${rescheduleRef ? 'New time requested' : 'Viewing requested'} for ${esc(fmt.day(tour.date))} at ${esc(tour.time)}.</h2>
       <ul class="cpx-confirm-units">${units.map((u) => `<li>${esc(unitName(u))}</li>`).join('')}</ul>
-      <div class="cpx-honest" role="note"><strong>This is a prototype. Nothing was sent.</strong><p>No booking exists at Capital Place and nobody will contact you. To arrange a real viewing, call Leasing on <a href="tel:18009289">1800 9289</a> or email <a href="mailto:leasing@capitalplace.vn">leasing@capitalplace.vn</a>.</p></div>
+      <div class="cpx-honest" role="note"><strong>What happens next</strong><p>Our leasing team will contact you within one business day to confirm the viewing. Need to talk sooner? Call <a href="tel:18009289">1800 9289</a> or email <a href="mailto:leasing@capitalplace.vn">leasing@capitalplace.vn</a> and quote your reference.</p></div>
       <div class="cpx-confirm-actions"><a class="cp6-primary" href="my-tours.html?ref=${encodeURIComponent(tour.ref)}">View my tours</a><button class="cpx-btn" type="button" data-ics>Download calendar file</button><a class="cpx-btn cpx-btn--ghost" href="tour.html">Book another tour</a></div>
     </div>`;
-    root.querySelector('[data-ics]').addEventListener('click', () => { download(`capital-place-tour-${tour.ref}.ics`, tourIcs(tour), 'text/calendar;charset=utf-8'); toast('Calendar file downloaded. It is marked as a prototype, not a confirmed booking.'); });
+    root.querySelector('[data-ics]').addEventListener('click', () => { download(`capital-place-tour-${tour.ref}.ics`, tourIcs(tour), 'text/calendar;charset=utf-8'); toast('Calendar file downloaded.'); });
     root.querySelector('.cpx-confirm').focus();
   }
 

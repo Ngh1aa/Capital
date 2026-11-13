@@ -41,6 +41,7 @@
       else params.delete(name);
     });
     params.delete('simulate');
+    params.delete('demo');
     const query = params.toString();
     history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
     Store.setLastSearch(query);
@@ -77,12 +78,12 @@
     const f = current();
     const list = apply(units, f);
     const active = activeCount(f);
-    count.textContent = `${list.length} of ${units.length} demo units${active ? `, ${active} filter${active > 1 ? 's' : ''} applied` : ''}`;
+    count.textContent = `${list.length} of ${units.length} units${active ? `, ${active} filter${active > 1 ? 's' : ''} applied` : ''}`;
     form.querySelector('[data-reset-filters]').disabled = active === 0 && f.sort === 'floor';
     if (!list.length) {
       results.innerHTML = states.empty({
         title: 'No units match these filters.',
-        body: 'Widen the size, rent or ready date, or reset the filters. Leasing can also check options that are not in this demo list.',
+        body: 'Widen the size, rent or ready date, or reset the filters. The leasing team can also check options that are not listed here.',
         actions: '<button class="cpx-btn" type="button" data-reset-filters-empty>Reset filters</button><a class="cpx-btn cpx-btn--ghost" href="#requirement">Describe your requirement</a>'
       });
       results.querySelector('[data-reset-filters-empty]').addEventListener('click', reset);
@@ -95,7 +96,7 @@
     FIELDS.forEach((name) => { form.elements[name].value = name === 'sort' ? 'floor' : ''; });
     writeParams();
     render();
-    toast('Filters reset. Showing all demo units.');
+    toast('Filters reset. Showing all units.');
     form.elements.tower.focus();
   }
 
@@ -109,7 +110,7 @@
     loading: states.skeleton(3),
     task: () => Store.loadUnits(),
     errorRetryLabel: 'Reload units',
-    onStart: () => { count.textContent = 'Loading demo units…'; },
+    onStart: () => { count.textContent = 'Loading units…'; },
     onError: () => { count.textContent = 'Units could not be loaded.'; },
     render: (list) => { units = list; loaded = true; render(); }
   });

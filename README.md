@@ -2,7 +2,9 @@
 
 Static editorial website for Capital Place Hanoi, evolved from a building brochure into a leasing decision-support prototype. The experience uses first-party Capital Place facts and imagery, a white / graphite / cream system, restrained orange conversion accents, architectural composition and floor-plan information.
 
-Live site: https://ngh1aa.github.io/Capital/
+Live site (entry URL for the portfolio): https://capital-weld.vercel.app/ (deployed by Vercel from `main`).
+
+This is an unofficial redesign concept by Đỗ Anh Nghĩa and is not affiliated with Capital Place; every page footer says so in one line.
 
 ## Project mode
 
@@ -45,12 +47,14 @@ The leasing journey works end to end in the browser, with no server:
 | Shortlist / compare | `shortlist.html` | Save (max 6), compare, remove with undo, clear with undo, carry units into a tour or an enquiry. |
 | Book a tour | `tour.html`, `my-tours.html` | Units, then date and slot (some taken), then details with validation, then review and a confirmation reference plus an `.ics` file. My tours: view detail, reschedule (`tour.html?reschedule=REF`), cancel. |
 | Leasing enquiry | `leasing.html`, `my-enquiries.html` | Requirement, then contact (validated, consent), then review and a reference. View, edit (`leasing.html?edit=REF`) and withdraw. A mailto handoff is still offered. |
-| Resources | `resources.html` | Search plus category filter, empty state; real PNG download, first-party PDF link, browser-generated sample CSV/TXT files labelled "Sample". |
+| Resources | `resources.html` | Search plus category filter, empty state; real PNG download, first-party PDF link, browser-generated CSV/TXT files whose content states they are indicative and not official Capital Place documents. |
 | FAQ | `faq.html` | Search with count and empty state. |
 
-**Data rule.** Everything is seeded from one file, `assets/capital-demo-data.js` (units, rents, ready dates, tour slots, resources, initial state). User data (shortlist, tours, enquiries, drafts) lives in `sessionStorage` via `assets/capital-store.js`, so it survives navigation and reload in the same tab and nothing leaves the browser. Units, rents and dates are **illustrative demo data**, labelled as such, not live inventory or quotes.
+**Data rule.** Everything is seeded from one file, `assets/capital-demo-data.js` (units, rents, ready dates, tour slots, resources, initial state). User data (shortlist, tours, enquiries, drafts) lives in `sessionStorage` via `assets/capital-store.js`, so it survives navigation and reload in the same tab and nothing leaves the browser. Units, rents and dates are invented, not live inventory or quotes. On screen they are phrased the way a real leasing site would ("from US$26/m²", "indicative asking rent", "confirmed by the leasing team") so no invented figure is presented as an official fact of the real building.
 
-**Every page footer** has a *Prototype session* panel: links to shortlist, tours and enquiries with counts, a *Simulate a failure on the next action* switch (also `?simulate=fail`), and *Reset demo data*. Simulated failures show a recoverable error with *Try again*. Confirmations state plainly that this is a prototype and nothing was sent.
+**Every page footer** has a *Your space search* block linking to the shortlist, tours and enquiries with counts, and one credit line: "Unofficial redesign concept by Đỗ Anh Nghĩa. Not affiliated with Capital Place." Confirmations read like a leasing team's ("Our leasing team will contact you within one business day") and keep the real phone/email visible.
+
+**Demo tools (hidden).** Open any page with `?demo=1` to show a small floating *Demo tools* menu (bottom left) with *Simulate a failed request* and *Reset demo data*. The flag is kept in `sessionStorage` for that tab; `?demo=0` or *Hide demo tools* turns it off. `?simulate=fail` (fail the next request once) only works in demo mode, e.g. `availability.html?demo=1&simulate=fail`. Simulated failures show a recoverable error with *Try again*.
 
 Code: `assets/capital-prototype.js` (toast with undo, confirm dialog, state blocks, unit card, downloads) and `assets/capital-prototype.css` (`cpx-*` components on the V6 tokens), plus one script per flow in `assets/flows/`.
 
@@ -106,7 +110,7 @@ CAPITAL_QA_URL=http://127.0.0.1:4173 node scripts/qa_mobile_render.mjs   # needs
 CAPITAL_QA_URL=http://127.0.0.1:4173 node scripts/e2e_prototype.cjs      # prototype flows, needs Playwright
 ```
 
-`scripts/e2e_prototype.cjs` covers every flow above plus reset, the simulated failure path, downloads, no console errors and no dead (`href="#"`) links on any page. `scripts/qa_capital.mjs` is a legacy V2 check and is not part of CI.
+`scripts/e2e_prototype.cjs` checks that normal visitors see no prototype wording or demo tools on any page (and that `?demo=1` shows them), then covers every flow above plus reset, the simulated failure path (via `?demo=1`), downloads, no console errors and no dead (`href="#"`) links on any page. `scripts/qa_capital.mjs` is a legacy V2 check and is not part of CI.
 
 GitHub Actions also runs these static/source checks on pushes to `main` and on pull requests via `.github/workflows/qa-capital.yml`.
 

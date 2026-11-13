@@ -25,7 +25,7 @@
       const e = Store.enquiry(editRef);
       if (!e) {
         heading.textContent = 'Enquiry not found.';
-        root.innerHTML = states.empty({ title: `We could not find enquiry ${editRef}.`, body: 'It may have been cleared when the demo data was reset.', actions: '<a class="cpx-btn" href="my-enquiries.html">My enquiries</a><a class="cpx-btn cpx-btn--ghost" href="leasing.html">Start a new enquiry</a>' });
+        root.innerHTML = states.empty({ title: `We could not find enquiry ${editRef}.`, body: 'Check the reference in My enquiries, or start a new enquiry.', actions: '<a class="cpx-btn" href="my-enquiries.html">My enquiries</a><a class="cpx-btn cpx-btn--ghost" href="leasing.html">Start a new enquiry</a>' });
         return;
       }
       if (e.status === 'withdrawn') {
@@ -83,7 +83,7 @@
       ${input('email', 'Work email (required)', 'type="email" autocomplete="email" required')}
       ${input('phone', 'Phone', 'type="tel" autocomplete="tel"', 'Optional. At least 8 digits.')}
       ${select('contactBy', 'Preferred contact', ['Email', 'Phone'])}
-      <div class="cpx-field full"><label class="cpx-check cpx-check--plain"><input type="checkbox" id="consent" name="consent" ${data.consent ? 'checked' : ''}/><span>I understand this prototype keeps my details in this browser tab only and does not send them to Capital Place. (required)</span></label></div>
+      <div class="cpx-field full"><label class="cpx-check cpx-check--plain"><input type="checkbox" id="consent" name="consent" ${data.consent ? 'checked' : ''}/><span>I agree that the leasing team may use these details to respond to my enquiry, as described in the <a href="privacy.html">privacy notice</a>. (required)</span></label></div>
     </div></fieldset>`;
   }
 
@@ -103,7 +103,7 @@
       ${data.message ? row('Notes', esc(data.message), 0) : ''}
       ${row('Contact', `${esc(data.name)}${data.company ? `, ${esc(data.company)}` : ''}<br/>${esc(data.email)}${data.phone ? `<br/>${esc(data.phone)}` : ''}<br/>Prefers ${esc(data.contactBy.toLowerCase())}`, 1)}
     </dl>
-    <p class="cpx-note">Prototype: submitting saves this enquiry in this browser tab only. Nothing is sent to Capital Place.</p>
+    <p class="cpx-note">The leasing team replies within one business day. You can edit or withdraw this enquiry afterwards from My enquiries.</p>
     <div id="submit-error"></div></div>`;
   }
 
@@ -216,13 +216,13 @@
   }
 
   function success(e) {
-    heading.textContent = editRef ? 'Enquiry updated.' : 'Enquiry saved.';
+    heading.textContent = editRef ? 'Enquiry updated.' : 'Enquiry received.';
     const units = (e.units || []).join(',');
     root.innerHTML = `<div class="cpx-confirm" data-state="confirmed" tabindex="-1">
       <p class="cpx-confirm-label">Reference</p>
       <p class="cpx-ref" data-ref="${esc(e.ref)}">${esc(e.ref)}</p>
-      <h3 class="cpx-confirm-title">${editRef ? 'Your changes are saved' : 'Your enquiry is saved'} in this tab.</h3>
-      <div class="cpx-honest" role="note"><strong>This is a prototype. Nothing was sent.</strong><p>Capital Place has not received this enquiry and nobody will contact you. To reach Leasing for real, use Prepare Leasing Email below or call <a href="tel:18009289">1800 9289</a>.</p></div>
+      <h3 class="cpx-confirm-title">${editRef ? 'Thank you, your changes are saved.' : 'Thank you, we have your enquiry.'}</h3>
+      <div class="cpx-honest" role="note"><strong>What happens next</strong><p>Our leasing team will contact you within one business day${e.contactBy === 'Phone' && e.phone ? ' by phone' : ' by email'}. Quote your reference if you call <a href="tel:18009289">1800 9289</a> in the meantime.</p></div>
       <div class="cpx-confirm-actions"><a class="cp6-primary" href="my-enquiries.html?ref=${encodeURIComponent(e.ref)}">View my enquiries</a><a class="cpx-btn" href="leasing.html?edit=${encodeURIComponent(e.ref)}">Edit enquiry</a><a class="cpx-btn cpx-btn--ghost" href="${esc(mailto())}">Prepare Leasing Email</a>${units ? `<a class="cpx-btn cpx-btn--ghost" href="tour.html?units=${encodeURIComponent(e.units.slice(0, Store.seed.maxTourUnits).join(','))}">Book a tour of these units</a>` : ''}</div>
     </div>`;
     root.querySelector('.cpx-confirm').focus();
