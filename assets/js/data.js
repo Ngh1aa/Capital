@@ -49,11 +49,11 @@
     { id: 'K-103', areaSqm: 330, desks: 32, rentUsd: 22, months: 0, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'columns', crop: '100% 50%' },
     { id: 'K-201', areaSqm: 760, desks: 72, rentUsd: 24, months: 3, condition: 'Open floor', outlook: 'Canal and courtyard', divisible: true, photo: 'columnsDark', crop: '50% 50%' },
     { id: 'D-G01', areaSqm: 920, desks: 86, rentUsd: 18, months: 4, condition: 'Open floor', outlook: 'Courtyard', divisible: true, photo: 'warehouse', crop: '50% 50%' },
-    { id: 'D-101', areaSqm: 398, desks: 38, rentUsd: 20, months: 1, condition: 'Open floor', outlook: 'Roof lights', divisible: false, photo: 'loft', crop: '50% 50%' },
+    { id: 'D-101', areaSqm: 398, desks: 38, rentUsd: 20, months: 1, condition: 'Open floor', outlook: 'Roof lights', divisible: false, photo: 'nave', crop: '0% 50%' },
     { id: 'D-103', areaSqm: 455, desks: 44, rentUsd: 20, months: 2, condition: 'Part fitted', outlook: 'Roof lights', divisible: false, photo: 'warehouse', crop: '0% 50%' },
     { id: 'C-101', areaSqm: 512, desks: 50, rentUsd: 21, months: 3, condition: 'Part fitted', outlook: 'Courtyard', divisible: true, photo: 'windows', crop: '50% 40%' },
     { id: 'C-202', areaSqm: 180, desks: 16, rentUsd: 22, months: 0, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'small', crop: '0% 50%' },
-    { id: 'C-301', areaSqm: 640, desks: 62, rentUsd: 24, months: 5, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'columnsDark', crop: '100% 50%' },
+    { id: 'C-301', areaSqm: 640, desks: 62, rentUsd: 24, months: 5, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'loft', crop: '20% 50%' },
     { id: 'P-G01', areaSqm: 870, desks: 82, rentUsd: 18, months: 6, condition: 'Open floor', outlook: 'Courtyard', divisible: true, photo: 'nave', crop: '50% 50%' },
     { id: 'P-102', areaSqm: 240, desks: 22, rentUsd: 21, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false, photo: 'loft', crop: '100% 50%' }
   ].map((u) => {
