@@ -1,6 +1,6 @@
 /* The shell every page shares: head, header, footer and scripts. */
 'use strict';
-const V = '2';
+const V = '3';
 const MARK = '<svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M20 0h7v16h-7z" fill="#c9694d"/><path d="M0 17 11 7l11 10v19H0z" fill="#c9694d"/><path d="M6 36V25a5 5 0 0 1 10 0v11z" fill="#ffd27a"/></svg>';
 const NAV = [['spaces.html', 'Spaces'], ['buildings.html', 'Buildings'], ['yard.html', 'The yard'], ['location.html', 'Location'], ['reuse.html', 'Reuse'], ['visit.html', 'Visit']];
 const FOOT = [

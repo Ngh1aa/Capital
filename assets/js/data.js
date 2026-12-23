@@ -13,27 +13,49 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   };
 
+  /* Unsplash photos: [id, what it shows]. Credits in docs/redesign/photo-credits.md. */
+  const photos = {
+    gable: ['photo-1559648617-0f39e80ca0f9', 'Brick gable with arched windows beside a tall kiln chimney'],
+    green: ['photo-1763287238989-bbfdfb49c082', 'Red brick wall with rows of green window frames'],
+    columns: ['photo-1773069459487-3d2d7bb4532e', 'Bright room with brick columns and tall windows'],
+    columnsDark: ['photo-1773069459477-e9fe9d6eeb60', 'Sunlight crossing a floor between old brick columns'],
+    roofs: ['photo-1760365533771-165b72d2f331', 'Low sawtooth roofs with the chimney behind trees'],
+    arches: ['photo-1680570682421-1da42f65eb1b', 'Chairs under a row of brick arches'],
+    canteen: ['photo-1787933587626-6e434277b809', 'Wooden tables under a vaulted brick ceiling'],
+    loft: ['photo-1783990349147-906f62b882c1', 'Loft with a mezzanine, long tables and tall windows'],
+    small: ['photo-1785917835430-f1617b7d68ff', 'Small room with a brick wall, black lamps and sun on the floor'],
+    works: ['photo-1759065456033-9f2d6a400932', 'Long red brick building with tall workshop windows'],
+    warehouse: ['photo-1776090188612-a2dab458ce14', 'Wide hall with brick posts and a row of grid windows'],
+    nave: ['photo-1776090188437-e368bbb75d93', 'High hall with heavy brick columns and long shadows'],
+    windows: ['photo-1642553721355-bc995f1e6167', 'Room with three tall black windows and a concrete ceiling']
+  };
+  const photo = (name, { sizes = '100vw', eager = false, crop = '', alt } = {}) => {
+    const [id, text] = photos[name];
+    const url = (w) => `https://images.unsplash.com/${id}?w=${w}&amp;auto=format&amp;q=76`;
+    return `<img class="ph" src="${url(1200)}" srcset="${[400, 800, 1200, 2000].map((w) => `${url(w)} ${w}w`).join(', ')}" sizes="${sizes}" alt="${alt === undefined ? text : alt}" width="1500" height="1000"${crop ? ` style="object-position:${crop}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+  };
+
   /* Floors run top to bottom. A row lists [unit id or '', number of window bays]. */
   const buildings = [
-    { id: 'K', slug: 'kiln-house', name: 'Kiln House', bays: 6, roof: 'gable', chimney: true, rows: [[['K-201', 6]], [['K-101', 2], ['', 2], ['K-103', 2]], [['K-G01', 3], ['', 3]]] },
-    { id: 'D', slug: 'drying-hall', name: 'Drying Hall', bays: 9, roof: 'saw', rows: [[['D-101', 3], ['', 3], ['D-103', 3]], [['D-G01', 5], ['', 4]]] },
-    { id: 'C', slug: 'clay-store', name: 'Clay Store', bays: 4, roof: 'flat', rows: [[['C-301', 4]], [['', 2], ['C-202', 2]], [['C-101', 4]], [['', 4]]] },
-    { id: 'P', slug: 'pattern-shop', name: 'Pattern Shop', bays: 4, roof: 'twin', rows: [[['', 2], ['P-102', 2]], [['P-G01', 4]]] }
+    { id: 'K', slug: 'kiln-house', name: 'Kiln House', photo: 'gable', bays: 6, roof: 'gable', chimney: true, rows: [[['K-201', 6]], [['K-101', 2], ['', 2], ['K-103', 2]], [['K-G01', 3], ['', 3]]] },
+    { id: 'D', slug: 'drying-hall', name: 'Drying Hall', photo: 'roofs', bays: 9, roof: 'saw', rows: [[['D-101', 3], ['', 3], ['D-103', 3]], [['D-G01', 5], ['', 4]]] },
+    { id: 'C', slug: 'clay-store', name: 'Clay Store', photo: 'green', bays: 4, roof: 'flat', rows: [[['C-301', 4]], [['', 2], ['C-202', 2]], [['C-101', 4]], [['', 4]]] },
+    { id: 'P', slug: 'pattern-shop', name: 'Pattern Shop', photo: 'works', bays: 4, roof: 'twin', rows: [[['', 2], ['P-102', 2]], [['P-G01', 4]]] }
   ];
 
   const units = [
-    { id: 'K-G01', areaSqm: 286, desks: 28, rentUsd: 19, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false },
-    { id: 'K-101', areaSqm: 214, desks: 20, rentUsd: 21, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false },
-    { id: 'K-103', areaSqm: 330, desks: 32, rentUsd: 22, months: 0, condition: 'Fitted', outlook: 'Canal', divisible: false },
-    { id: 'K-201', areaSqm: 760, desks: 72, rentUsd: 24, months: 3, condition: 'Open floor', outlook: 'Canal and courtyard', divisible: true },
-    { id: 'D-G01', areaSqm: 920, desks: 86, rentUsd: 18, months: 4, condition: 'Open floor', outlook: 'Courtyard', divisible: true },
-    { id: 'D-101', areaSqm: 398, desks: 38, rentUsd: 20, months: 1, condition: 'Open floor', outlook: 'Roof lights', divisible: false },
-    { id: 'D-103', areaSqm: 455, desks: 44, rentUsd: 20, months: 2, condition: 'Part fitted', outlook: 'Roof lights', divisible: false },
-    { id: 'C-101', areaSqm: 512, desks: 50, rentUsd: 21, months: 3, condition: 'Part fitted', outlook: 'Courtyard', divisible: true },
-    { id: 'C-202', areaSqm: 180, desks: 16, rentUsd: 22, months: 0, condition: 'Fitted', outlook: 'Canal', divisible: false },
-    { id: 'C-301', areaSqm: 640, desks: 62, rentUsd: 24, months: 5, condition: 'Fitted', outlook: 'Canal', divisible: false },
-    { id: 'P-G01', areaSqm: 870, desks: 82, rentUsd: 18, months: 6, condition: 'Open floor', outlook: 'Courtyard', divisible: true },
-    { id: 'P-102', areaSqm: 240, desks: 22, rentUsd: 21, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false }
+    { id: 'K-G01', areaSqm: 286, desks: 28, rentUsd: 19, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false, photo: 'columns', crop: '35% 50%' },
+    { id: 'K-101', areaSqm: 214, desks: 20, rentUsd: 21, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false, photo: 'small', crop: '50% 50%' },
+    { id: 'K-103', areaSqm: 330, desks: 32, rentUsd: 22, months: 0, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'columns', crop: '100% 50%' },
+    { id: 'K-201', areaSqm: 760, desks: 72, rentUsd: 24, months: 3, condition: 'Open floor', outlook: 'Canal and courtyard', divisible: true, photo: 'columnsDark', crop: '50% 50%' },
+    { id: 'D-G01', areaSqm: 920, desks: 86, rentUsd: 18, months: 4, condition: 'Open floor', outlook: 'Courtyard', divisible: true, photo: 'warehouse', crop: '50% 50%' },
+    { id: 'D-101', areaSqm: 398, desks: 38, rentUsd: 20, months: 1, condition: 'Open floor', outlook: 'Roof lights', divisible: false, photo: 'loft', crop: '50% 50%' },
+    { id: 'D-103', areaSqm: 455, desks: 44, rentUsd: 20, months: 2, condition: 'Part fitted', outlook: 'Roof lights', divisible: false, photo: 'warehouse', crop: '0% 50%' },
+    { id: 'C-101', areaSqm: 512, desks: 50, rentUsd: 21, months: 3, condition: 'Part fitted', outlook: 'Courtyard', divisible: true, photo: 'windows', crop: '50% 40%' },
+    { id: 'C-202', areaSqm: 180, desks: 16, rentUsd: 22, months: 0, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'small', crop: '0% 50%' },
+    { id: 'C-301', areaSqm: 640, desks: 62, rentUsd: 24, months: 5, condition: 'Fitted', outlook: 'Canal', divisible: false, photo: 'columnsDark', crop: '100% 50%' },
+    { id: 'P-G01', areaSqm: 870, desks: 82, rentUsd: 18, months: 6, condition: 'Open floor', outlook: 'Courtyard', divisible: true, photo: 'nave', crop: '50% 50%' },
+    { id: 'P-102', areaSqm: 240, desks: 22, rentUsd: 21, months: 0, condition: 'Fitted', outlook: 'Courtyard', divisible: false, photo: 'loft', crop: '100% 50%' }
   ].map((u) => {
     const b = buildings.find((x) => x.id === u.id[0]);
     const code = u.id.split('-')[1];
@@ -51,6 +73,7 @@
     contact: { email: 'leasing@kilnyard.example', phone: '+84 28 5550 0142', phoneHref: '+842855500142', address: 'Kilnyard, Bến Nghé canal, Ho Chi Minh City' },
     buildings,
     units,
+    photo,
     fits: (team, desks) => !team || (desks >= team && desks <= team * 1.8),
     filters: {
       teams: [

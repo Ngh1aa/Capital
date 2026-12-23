@@ -33,7 +33,7 @@
         ${units.length > SEED.maxTourUnits ? `<p class="ky-note">One tour covers up to ${SEED.maxTourUnits} spaces, so we start with your first ${SEED.maxTourUnits}. You can change them there.</p>` : ''}
       </div>
       <ul class="ky-compare" aria-label="Saved spaces">${units.map((u) => `<li class="ky-compare-card" data-unit="${esc(u.id)}">
-          <div class="ky-mini">${KilnYard.elevation(KilnYard.building(u.buildingId), { lit: [u.id], label: `${u.building} with ${u.number} lit` })}</div>
+          <div class="ky-shot">${SEED.photo(u.photo, { sizes: '(max-width:600px) 100vw, 33vw', crop: u.crop })}</div>
           <div class="ky-tags">${u.rentUsd === minRent && units.length > 1 ? '<span class="ky-chip is-positive">Lowest rent</span>' : ''}${u.areaSqm === maxArea && units.length > 1 ? '<span class="ky-chip">Largest</span>' : ''}</div>
           <h2 class="ky-unit-title"><a href="space.html?id=${encodeURIComponent(u.id)}">${esc(unitName(u))}</a></h2>
           <dl class="ky-specs">

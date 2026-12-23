@@ -123,6 +123,7 @@
   function unitRow(unit) {
     const ready = Store.isReadyNow(unit);
     return `<li class="ky-unit" data-unit="${esc(unit.id)}">
+      <div class="ky-thumb">${SEED.photo(unit.photo, { sizes: '(max-width:600px) 100vw, 180px', crop: unit.crop, alt: '' })}</div>
       <h3 class="ky-unit-title"><a href="space.html?id=${encodeURIComponent(unit.id)}">${esc(unitName(unit))}</a><small>${esc(unit.floor)}, ${esc(unit.condition.toLowerCase())}</small></h3>
       <dl class="ky-facts">
         <div><dt>Desks</dt><dd>up to ${unit.desks}</dd></div>

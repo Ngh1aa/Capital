@@ -22,6 +22,7 @@
     document.title = `${unitName(unit)} | Kilnyard`;
     root.innerHTML = `<div class="ky-detail" data-state="ready" data-unit="${esc(unit.id)}">
       <div class="ky-detail-main">
+        <figure class="ky-shot ky-shot--big">${SEED.photo(unit.photo, { sizes: '(max-width:900px) 100vw, 62vw', eager: true, crop: unit.crop })}</figure>
         <figure class="ky-plan">${KilnYard.plan(unit)}<figcaption>Example layout with ${unit.desks} desks. Green lines are windows, red squares are the brick posts.</figcaption></figure>
       </div>
       <div class="ky-detail-side">
@@ -37,8 +38,8 @@
         </dl>
         <div class="ky-detail-actions"><a class="btn" href="tour.html?units=${encodeURIComponent(unit.id)}">Book a tour</a><a class="btn line" href="enquire.html?units=${encodeURIComponent(unit.id)}">Ask about it</a>${saveButton(unit)}</div>
       </div>
-      <div class="ky-where"><div class="ky-where-art">${KilnYard.elevation(b, { lit: [unit.id], label: `${b.name} with ${unit.number} lit` })}</div>
-        <div><h2>Where it is</h2><p class="lead">The lit windows are yours. ${esc(unit.outlook === 'Roof lights' ? 'Daylight also comes through the sawtooth roof.' : `They look out over the ${unit.outlook.toLowerCase()}.`)}</p><p><a class="more" href="buildings.html#${b.slug}">More about ${esc(b.name)}</a></p></div></div>
+      <div class="ky-where"><div class="ky-shot">${SEED.photo(b.photo, { sizes: '(max-width:900px) 100vw, 62vw' })}</div>
+        <div><div class="ky-where-key">${KilnYard.elevation(b, { lit: [unit.id], label: `${b.name} with ${unit.number} lit` })}</div><h2>Where it is</h2><p class="lead">In the drawing, the lit windows are yours. ${esc(unit.outlook === 'Roof lights' ? 'Daylight also comes through the sawtooth roof.' : `They look out over the ${unit.outlook.toLowerCase()}.`)}</p><p><a class="more" href="buildings.html#${b.slug}">More about ${esc(b.name)}</a></p></div></div>
       <div class="ky-similar"><h2>Similar spaces</h2><ul>${similar(unit).map((u) => `<li><a href="space.html?id=${encodeURIComponent(u.id)}"><b>${esc(unitName(u))}</b><span>up to ${u.desks} desks</span><span>${fmt.area(u.areaSqm)}</span><span>${esc(readyLabel(u))}</span></a></li>`).join('')}</ul></div>
     </div>`;
   }
