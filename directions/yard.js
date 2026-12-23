@@ -63,7 +63,7 @@
       document.querySelector('[data-floor]').textContent = `${u.floor}, up to ${u.desks} desks`;
       [['m2', `${u.m2} m²`], ['rent', `US$${u.rent}/m²`], ['month', `US$${(u.m2 * u.rent).toLocaleString('en-US')}`], ['ready', u.ready]].forEach(([k, v]) => { document.querySelector(`[data-${k}]`).textContent = v; });
     };
-    const fits = (n, u) => !n || (u.desks >= n && u.desks <= n * 2.4);
+    const fits = (n, u) => !n || (u.desks >= n && u.desks <= n * 1.8);
     const team = document.querySelector('#team');
     const apply = () => {
       const n = Number(team.value), ok = units.filter((u) => fits(n, u));
