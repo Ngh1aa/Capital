@@ -1,5 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/availability.html", "destination": "/spaces.html", "permanent": false },
+    { "source": "/leasing.html", "destination": "/enquire.html", "permanent": false },
+    { "source": "/office.html", "destination": "/buildings.html", "permanent": false },
+    { "source": "/amenities.html", "destination": "/yard.html", "permanent": false },
+    { "source": "/sustainability.html", "destination": "/reuse.html", "permanent": false },
+    { "source": "/resources.html", "destination": "/documents.html", "permanent": false },
+    { "source": "/occupiers.html", "destination": "/tenants.html", "permanent": false },
+    { "source": "/retail.html", "destination": "/arches.html", "permanent": false }
+  ]
 }

@@ -1,6 +1,6 @@
 # Kilnyard: homepage directions
 
-Status: **CHƯA DUYỆT** (waiting for the owner)
+Status: **direction B chosen by the owner on 23 Dec 2026**. The finished pages are still CHƯA DUYỆT.
 
 Capital Place becomes Kilnyard, a fictional restored brickworks let as offices and studios. Nothing from the real building is kept: name, logo, address, photos and figures all change.
 

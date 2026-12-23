@@ -1,0 +1,29 @@
+name: Kilnyard QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pages are up to date and links work
+        run: node build/site.cjs --check
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Every flow, end to end
+        run: |
+          python3 -m http.server 8904 --bind 127.0.0.1 > /tmp/http.log 2>&1 &
+          sleep 1
+          node qa/e2e.cjs

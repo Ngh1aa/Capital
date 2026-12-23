@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaces | Kilnyard</title>
+<meta name="description" content="Find an office or studio by team size, building, rent and ready date.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171c19">
+<link rel="icon" href="assets/brand/kilnyard-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/flows.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="hd-in">
+<a class="logo" href="index.html" aria-label="Kilnyard home"><svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M20 0h7v16h-7z" fill="#c9694d"/><path d="M0 17 11 7l11 10v19H0z" fill="#c9694d"/><path d="M6 36V25a5 5 0 0 1 10 0v11z" fill="#ffd27a"/></svg><span>Kilnyard</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="spaces.html" aria-current="page">Spaces</a><a href="buildings.html">Buildings</a><a href="yard.html">The yard</a><a href="location.html">Location</a><a href="reuse.html">Reuse</a><a href="visit.html">Visit</a><a class="nav-saved" href="shortlist.html">Shortlist <span class="count" data-count="shortlist">0</span></a></nav>
+<a class="btn" href="tour.html">Book a tour</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main id="main">
+<section class="b-top"><div class="wrap"><div class="b-head"><h1>Spaces</h1><p class="lead">Every lit window is free. Choose one to open it, or narrow the list with the filters below.</p></div><div class="tabs" role="group" aria-label="Choose a building"></div><div class="yard" data-yard></div></div></section>
+<section class="list-sec" id="list"><div class="wrap"><h2 class="sr-only">Filters and results</h2><form class="ky-filters" id="unit-filters" aria-label="Filter the spaces">
+<div class="ky-field"><label for="f-team">People</label><select id="f-team" name="team"><option value="">Any team size</option><option value="15">About 15</option><option value="30">About 30</option><option value="50">About 50</option><option value="80">About 80</option></select></div>
+<div class="ky-field"><label for="f-building">Building</label><select id="f-building" name="building"><option value="">Any building</option><option value="Kiln House">Kiln House</option><option value="Drying Hall">Drying Hall</option><option value="Clay Store">Clay Store</option><option value="Pattern Shop">Pattern Shop</option></select></div>
+<div class="ky-field"><label for="f-size">Size</label><select id="f-size" name="size"><option value="">Any size</option><option value="s">Under 300 m²</option><option value="m">300 to 600 m²</option><option value="l">Over 600 m²</option></select></div>
+<div class="ky-field"><label for="f-rent">Rent per m²</label><select id="f-rent" name="rent"><option value="">Any rent</option><option value="19">Up to US$19</option><option value="21">Up to US$21</option><option value="22">Up to US$22</option></select></div>
+<div class="ky-field"><label for="f-ready">Ready</label><select id="f-ready" name="ready"><option value="">Any date</option><option value="now">Ready now</option><option value="3">Within 3 months</option><option value="6">Within 6 months</option></select></div>
+<div class="ky-field"><label for="f-sort">Sort by</label><select id="f-sort" name="sort"><option value="building">Building</option><option value="size-asc">Smallest first</option><option value="size-desc">Largest first</option><option value="rent-asc">Lowest rent first</option><option value="ready">Ready soonest</option></select></div>
+<div class="ky-filters-foot"><p class="ky-count-line num" id="unit-count" role="status">Loading spaces…</p><button class="ky-text-btn" type="button" data-reset-filters disabled>Reset filters</button></div></form>
+<div id="unit-results"><div class="ky-state ky-state--loading"><span class="ky-spinner" aria-hidden="true"></span><p>Loading spaces…</p></div></div>
+<p class="ky-foot-note">Rents are per m² per month, before the US$4 service charge and VAT.</p></div></section>
+<section class="band"><div class="wrap"><h2>See up to three in one tour.</h2><a class="btn" href="tour.html">Book a tour</a></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<div class="cols"><div><a class="logo" href="index.html" aria-label="Kilnyard home"><svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M20 0h7v16h-7z" fill="#c9694d"/><path d="M0 17 11 7l11 10v19H0z" fill="#c9694d"/><path d="M6 36V25a5 5 0 0 1 10 0v11z" fill="#ffd27a"/></svg><span>Kilnyard</span></a><p>Offices and studios in a restored brickworks on the Bến Nghé canal, Ho Chi Minh City.</p><a href="mailto:leasing@kilnyard.example">leasing@kilnyard.example</a><a href="tel:+842855500142">+84 28 5550 0142</a></div><div><h2>Find a space</h2><a href="spaces.html">Spaces</a><a href="shortlist.html">Shortlist</a><a href="tour.html">Book a tour</a><a href="enquire.html">Ask a question</a><a href="arches.html">The arches</a></div><div><h2>The place</h2><a href="buildings.html">Buildings</a><a href="yard.html">The yard</a><a href="location.html">Location</a><a href="reuse.html">Reuse</a><a href="visit.html">Visit</a></div><div><h2>Your requests</h2><a href="my-tours.html">My tours (<span data-count="tours">0</span>)</a><a href="my-enquiries.html">My enquiries (<span data-count="enquiries">0</span>)</a><a href="documents.html">Documents</a><a href="tenants.html">For tenants</a><a href="faq.html">Questions</a></div></div>
+<p class="fine"><span>Kilnyard is a fictional place. Design concept by Đỗ Anh Nghĩa.</span><a href="privacy.html">Privacy</a></p>
+</div></footer>
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/store.js?v=1"></script>
+<script src="assets/js/yard.js?v=1"></script>
+<script src="assets/js/ui.js?v=1"></script>
+<script src="assets/js/flows/spaces.js?v=1"></script>
+</body>
+</html>
